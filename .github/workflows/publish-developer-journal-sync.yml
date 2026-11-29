@@ -1,0 +1,36 @@
+name: Publish encrypted Developer Journal content
+on:
+  push:
+    branches: [journal-developer-android]
+    paths:
+      - developer-journal/app/src/main/assets/journal.json
+      - developer-journal/tools/publish_sync.py
+      - .github/workflows/publish-developer-journal-sync.yml
+  workflow_dispatch:
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install AES-GCM and RSA library
+        run: python -m pip install --disable-pip-version-check 'cryptography>=42,<47'
+      - name: Validate and encrypt full journal
+        run: python developer-journal/tools/publish_sync.py
+      - name: Publish to protected sync endpoint
+        run: |
+          if git diff --quiet -- developer-journal/data/sync.json; then
+            echo 'Same content, no revision change'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add developer-journal/data/sync.json
+          git commit -m 'journal: publish encrypted synced content'
+          git push origin HEAD:journal-developer-android
