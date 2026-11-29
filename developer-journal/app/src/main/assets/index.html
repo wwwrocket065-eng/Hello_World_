@@ -89,6 +89,10 @@ window.JournalInteractive={has(id){return Object.prototype.hasOwnProperty.call(d
 <script>
 "use strict";
 const icons={
+ looptransform:'<rect x="3" y="4" width="7" height="6" rx="1"/><rect x="14" y="4" width="7" height="6" rx="1"/><path d="M10 7h4M18 10v4M18 14H6M6 14V10M12 20v-6"/>',
+ fastdecisions:'<path d="M3 12h8l5-6h5M11 12l5 6h5"/><circle cx="3" cy="12" r="1.5"/><circle cx="21" cy="6" r="1.5"/><circle cx="21" cy="18" r="1.5"/>',
+ controlnets:'<path d="M2 12h3l2-7 3 14 3-12 3 9 2-4h4"/><circle cx="19" cy="5" r="2"/>',
+ neuraloperators:'<path d="M3 4h18v16H3zM3 9h18M3 15h18M9 4v16M15 4v16M4 13c4-8 9 7 16-4"/>',
  book:'<path fill="currentColor" stroke="none" d="M3.5 4.55c3.1-.1 6.25.8 8.5 2.6v11.4c-2.25-1.8-5.4-2.7-8.5-2.6V4.55Z"/><path fill="currentColor" stroke="none" d="M20.5 4.55c-3.1-.1-6.25.8-8.5 2.6v11.4c2.25-1.8 5.4-2.7 8.5-2.6V4.55Z"/><path fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round" d="M1.8 7v11.15c4.05-.62 7.35.1 10.2 2.12 2.85-2.02 6.15-2.74 10.2-2.12V7"/>',
  article:'<path d="M5.6 2.7h8.3l5.2 5.2v11.5c0 1.05-.85 1.9-1.9 1.9H5.6c-1.05 0-1.9-.85-1.9-1.9V4.6c0-1.05.85-1.9 1.9-1.9Z" stroke-width="1.8" stroke-linejoin="round"/><path d="M13.9 2.9v5h5" stroke-width="1.8"/><path d="M7.6 12.5h8.4M7.6 16.2h8.4" stroke-width="1.8" stroke-linecap="round"/>',
  chart:'<rect x="3.3" y="13.25" width="4.7" height="8.1" rx="0.65" fill="currentColor" stroke="none"/><rect x="9.65" y="7.6" width="4.7" height="13.75" rx="0.65" fill="currentColor" stroke="none"/><rect x="16" y="2.35" width="4.7" height="19" rx="0.65" fill="currentColor" stroke="none"/>',
@@ -175,7 +179,7 @@ function row(name,desc,ic,go){let b=$el("button","entry");b.innerHTML='<span cla
 // Unique topic icon mapping. APPROVED RULE: every distinct AI chapter and article
 // has its own semantic icon. Do not change approved icons without explicit approval.
 const chapterIcons=Object.freeze({"optimization":"optimization","opt":"optimization","learning":"learning","learn":"learning","memory":"memory","architecture":"architecture","autonomy":"autonomy","voice":"voice","selfimprove":"selfimprove","guides":"guides"});
-const articleIcons=Object.freeze({"quant":"quant","tokens":"tokens","context":"context","kv":"kv","resources":"resources","speed":"speed","lora":"lora","distillation":"distillation","distill":"distillation","mistakes":"mistakes","longmemory":"longmemory","errorlog":"errorlog","models":"models","multi":"models","mcp":"mcp","planning":"planning","speaker":"speaker","reflection":"reflection","guide":"guide","decoding":"decoding","continual":"continual","consolidation":"consolidation","merging":"merging","hybrid":"hybrid","altweights":"altweights","kan":"kan","math":"math","knowledgebook":"knowledgebook","steering":"steering","journal_sync":"journal_sync"});
+const articleIcons=Object.freeze({"quant":"quant","tokens":"tokens","context":"context","kv":"kv","resources":"resources","speed":"speed","lora":"lora","distillation":"distillation","distill":"distillation","mistakes":"mistakes","longmemory":"longmemory","errorlog":"errorlog","models":"models","multi":"models","mcp":"mcp","planning":"planning","speaker":"speaker","reflection":"reflection","guide":"guide","decoding":"decoding","continual":"continual","consolidation":"consolidation","merging":"merging","hybrid":"hybrid","altweights":"altweights","kan":"kan","math":"math","knowledgebook":"knowledgebook","steering":"steering","journal_sync":"journal_sync","looptransform":"looptransform","fastdecisions":"fastdecisions","controlnets":"controlnets","neuraloperators":"neuraloperators"});
 function hasIcon(name){return !!(name&&(Object.prototype.hasOwnProperty.call(icons,name)||customIconMarkup(name)));}
 function chapterIcon(c){return hasIcon(c.icon)?c.icon:(chapterIcons[c.id]||"book");}
 function articleIcon(a){return hasIcon(a.icon)?a.icon:(articleIcons[a.id]||"article");}
